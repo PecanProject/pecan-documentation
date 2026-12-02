@@ -388,7 +388,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="10.2.9" data-path="xml-advanced.html"><a href="xml-advanced.html#xml-remote_process"><i class="fa fa-check"></i><b>10.2.9</b> Remote data module</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="workflow.html"><a href="workflow.html"><i class="fa fa-check"></i><b>11</b> PEcAn workflow (web/workflow.R)</a>
+<li class="chapter" data-level="11" data-path="workflow.html"><a href="workflow.html"><i class="fa fa-check"></i><b>11</b> PEcAn workflow (scripts/workflow.R)</a>
 <ul>
 <li class="chapter" data-level="11.1" data-path="workflow-readsettings.html"><a href="workflow-readsettings.html"><i class="fa fa-check"></i><b>11.1</b> Read Settings</a></li>
 <li class="chapter" data-level="11.2" data-path="workflow-input.html"><a href="workflow-input.html"><i class="fa fa-check"></i><b>11.2</b> Input Conversions</a></li>
@@ -614,7 +614,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="19.4" data-path="after-creating-a-new-pft-the-tag-for-pft-not-passed-to-config.xml-in-ed.html"><a href="after-creating-a-new-pft-the-tag-for-pft-not-passed-to-config.xml-in-ed.html"><i class="fa fa-check"></i><b>19.4</b> After creating a new PFT the <num> tag for PFT not passed to config.xml in ED</a></li>
 <li class="chapter" data-level="19.5" data-path="debugging.html"><a href="debugging.html"><i class="fa fa-check"></i><b>19.5</b> Debugging</a>
 <ul>
-<li class="chapter" data-level="19.5.1" data-path="debugging.html"><a href="debugging.html#using-testsworkflow.r"><i class="fa fa-check"></i><b>19.5.1</b> Using <code>tests/workflow.R</code></a></li>
+<li class="chapter" data-level="19.5.1" data-path="debugging.html"><a href="debugging.html#using-scriptsworkflow.r"><i class="fa fa-check"></i><b>19.5.1</b> Using <code>scripts/workflow.R</code></a></li>
 </ul></li>
 <li class="chapter" data-level="19.6" data-path="useful-scripts.html"><a href="useful-scripts.html"><i class="fa fa-check"></i><b>19.6</b> Useful scripts</a></li>
 </ul></li>
@@ -776,9 +776,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="debugging" class="section level2 hasAnchor" number="19.5">
 <h2><span class="header-section-number">19.5</span> Debugging<a href="debugging.html#debugging" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>How to identify the source of a problem.</p>
-<div id="using-testsworkflow.r" class="section level3 hasAnchor" number="19.5.1">
-<h3><span class="header-section-number">19.5.1</span> Using <code>tests/workflow.R</code><a href="debugging.html#using-testsworkflow.r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>This script, along with model-specific settings files in the <code>tests</code> folder, provide a working example. From inside the tests folder, <code>R CMD --vanilla -- --settings pecan.&lt;model&gt;.xml &lt; workflow.R</code> should work.</p>
+<div id="using-scriptsworkflow.r" class="section level3 hasAnchor" number="19.5.1">
+<h3><span class="header-section-number">19.5.1</span> Using <code>scripts/workflow.R</code><a href="debugging.html#using-scriptsworkflow.r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>This script, along with model-specific settings files in the <code>tests</code> folder, provide a working example. From inside the tests folder, <code>Rscript --vanilla ../scripts/workflow.R --settings pecan.&lt;model&gt;.xml</code> should work.</p>
 <p>The next step is to add <code>debugonce(&lt;broken.function.name&gt;)</code> before running the test workflow.</p>
 <p>This allows you can step through the function and evaluate the different objects as they are created and/or transformed.</p>
 <p>See <a href="https://github.com/PecanProject/pecan/blob/main/tests/README.md">tests README</a> for more information.</p>

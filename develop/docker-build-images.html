@@ -388,7 +388,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="10.2.9" data-path="xml-advanced.html"><a href="xml-advanced.html#xml-remote_process"><i class="fa fa-check"></i><b>10.2.9</b> Remote data module</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="workflow.html"><a href="workflow.html"><i class="fa fa-check"></i><b>11</b> PEcAn workflow (web/workflow.R)</a>
+<li class="chapter" data-level="11" data-path="workflow.html"><a href="workflow.html"><i class="fa fa-check"></i><b>11</b> PEcAn workflow (scripts/workflow.R)</a>
 <ul>
 <li class="chapter" data-level="11.1" data-path="workflow-readsettings.html"><a href="workflow-readsettings.html"><i class="fa fa-check"></i><b>11.1</b> Read Settings</a></li>
 <li class="chapter" data-level="11.2" data-path="workflow-input.html"><a href="workflow-input.html"><i class="fa fa-check"></i><b>11.2</b> Input Conversions</a></li>
@@ -614,7 +614,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="19.4" data-path="after-creating-a-new-pft-the-tag-for-pft-not-passed-to-config.xml-in-ed.html"><a href="after-creating-a-new-pft-the-tag-for-pft-not-passed-to-config.xml-in-ed.html"><i class="fa fa-check"></i><b>19.4</b> After creating a new PFT the <num> tag for PFT not passed to config.xml in ED</a></li>
 <li class="chapter" data-level="19.5" data-path="debugging.html"><a href="debugging.html"><i class="fa fa-check"></i><b>19.5</b> Debugging</a>
 <ul>
-<li class="chapter" data-level="19.5.1" data-path="debugging.html"><a href="debugging.html#using-testsworkflow.r"><i class="fa fa-check"></i><b>19.5.1</b> Using <code>tests/workflow.R</code></a></li>
+<li class="chapter" data-level="19.5.1" data-path="debugging.html"><a href="debugging.html#using-scriptsworkflow.r"><i class="fa fa-check"></i><b>19.5.1</b> Using <code>scripts/workflow.R</code></a></li>
 </ul></li>
 <li class="chapter" data-level="19.6" data-path="useful-scripts.html"><a href="useful-scripts.html"><i class="fa fa-check"></i><b>19.6</b> Useful scripts</a></li>
 </ul></li>
@@ -791,7 +791,7 @@ The following is a list of PEcAn-specific images and reasons why you would want 
 <ul>
 <li>You built a new version of <code>pecan/depends</code> (on which <code>pecan/base</code> depends)</li>
 <li>You modify the <code>docker/base/Dockerfile</code></li>
-<li>You made changes to the PEcAn R package source code, the Makefile, or <code>web/workflow.R</code>.
+<li>You made changes to the PEcAn R package source code, the Makefile, or <code>scripts/workflow.R</code>.
 <ul>
 <li>NOTE that changes to the web interface code affect <code>pecan/web</code>, <em>not</em> <code>pecan/base</code></li>
 </ul></li>
@@ -805,7 +805,8 @@ The following is a list of PEcAn-specific images and reasons why you would want 
 <li><code>pecan/web</code> – Rebuild if you modified any of the following:
 <ul>
 <li><code>docker/web/Dockerfile</code></li>
-<li>The PHP/HTML/JavaScript code for the PEcAn web interface in <code>web/</code> (<em>except</em> <code>web/workflow.R</code> – that goes in <code>pecan/base</code>)</li>
+<li>The PHP/HTML/JavaScript code for the PEcAn web interface in <code>web/</code></li>
+<li><code>scripts/workflow.R</code> (also copied into <code>pecan/base</code>)</li>
 <li><code>docker/config.docker.php</code> (the <code>config.php</code> file for Docker web instances)</li>
 <li><code>documentation/index_vm.html</code> (the documentation HTML website)</li>
 <li>NOTE: Because changes to this code are applied instantly (i.e. do not require compilation or installation), a more effective way to do local development may be to mount the <code>web/</code> or other relevant folders as a volume onto the <code>pecan/web</code> container.</li>
@@ -828,7 +829,7 @@ From there, the general syntax for building an image looks like the following:</
 <li><p><code>docker build</code> – This is the core command.
 The standard syntax is <code>docker build [OPTIONS] &lt;PATH&gt;</code>, where <code>&lt;PATH&gt;</code> refers to the directory to be used as the “build context”.
 The “build context” is the working directory assumed by the Dockerfiles.
-In PEcAn, this is always the PEcAn source code root directory, which allows Dockerfiles to use instructions such as <code>COPY web/workflow.R /work/</code>.
+In PEcAn, this is always the PEcAn source code root directory, which allows Dockerfiles to use instructions such as <code>COPY scripts/workflow.R /work/</code>.
 In this example, the <code>&lt;PATH&gt;</code> is set to the current working directory, i.e. <code>.</code> because we are already in the PEcAn root directory.
 If you were located in a different directory, you would have to provide a path to the PEcAn source code root directory.
 Also, by default, <code>docker build</code> will look for a Dockerfile located at <code>&lt;PATH&gt;/Dockerfile</code>, but this is modified by the <code>-f</code> option described below.</p></li>
