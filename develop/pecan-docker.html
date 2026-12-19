@@ -1225,7 +1225,7 @@ volumes:
 # Default RStudio username and password for startup of container
 #PECAN_RSTUDIO_USER=carya
 #PECAN_RSTUDIO_PASS=illinois</code></pre>
-<p>You can also extend the <code>docker-compose.yml</code> file with a <code>docker-compose.override.yml</code> file (in the same directory), allowing you to add more services, or for example to change where the volumes are stored (see <a href="https://docs.docker.com/compose/extends/">official documentation</a>). For example the following will change the volume for postgres to be stored in your home directory:</p>
+<p>You can also extend the <code>docker-compose.yml</code> file with a <code>docker-compose.override.yml</code> file (in the same directory), allowing you to add more services, or for example to change where the volumes are stored (see <a href="https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/">official documentation</a>). For example the following will change the volume for postgres to be stored in your home directory:</p>
 <pre><code>volumes:
   postgres:
     driver_opts:

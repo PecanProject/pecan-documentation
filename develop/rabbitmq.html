@@ -847,13 +847,13 @@ Another example is <code>ED2_git</code>, referring to the latest <code>git</code
 <div id="rabbitmq-dockerfile" class="section level3 hasAnchor" number="8.14.5">
 <h3><span class="header-section-number">8.14.5</span> RabbitMQ configuration in Dockerfiles<a href="rabbitmq.html#rabbitmq-dockerfile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>As described in the <a href="rabbitmq.html#rabbitmq-basics-receiver">“consumer”</a> section, our standard RabbitMQ receiver script is configured using three environment variables: <code>RABBITMQ_URI</code>, <code>RABBITMQ_QUEUE</code>, and <code>APPLICATION</code>.
-Therefore, configuring a container to work with PEcAn’s RabbitMQ instance requires setting these three variables in the Dockerfile using an <a href="https://docs.docker.com/engine/reference/builder/#env"><code>ENV</code></a> statement.</p>
+Therefore, configuring a container to work with PEcAn’s RabbitMQ instance requires setting these three variables in the Dockerfile using an <a href="https://docs.docker.com/reference/dockerfile/#env"><code>ENV</code></a> statement.</p>
 <p>For example, this excerpt from <code>docker/base/Dockerfile.executor</code> (for the <code>pecan/executor</code> image responsible for the PEcAn workflow) sets these variables as follows:</p>
 <div class="sourceCode" id="cb170"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="cb170-1"><a href="rabbitmq.html#cb170-1" tabindex="-1"></a><span class="kw">ENV</span> RABBITMQ_URI=<span class="st">&quot;amqp://guest:guest@rabbitmq/%2F&quot;</span> <span class="op">\</span></span>
 <span id="cb170-2"><a href="rabbitmq.html#cb170-2" tabindex="-1"></a>    RABBITMQ_QUEUE=<span class="st">&quot;pecan&quot;</span> <span class="op">\</span></span>
 <span id="cb170-3"><a href="rabbitmq.html#cb170-3" tabindex="-1"></a>    APPLICATION=<span class="st">&quot;R CMD BATCH workflow.R&quot;</span></span></code></pre></div>
 <p>Similarly, this excerpt from <code>docker/models/Dockerfile.sipnet</code> (which builds the SIPNET model image) is a typical example for a model image.
-Note the use of <a href="https://docs.docker.com/engine/reference/builder/#arg"><code>ARG</code></a> here to specify a default version model version of 136 while allowing this to be configurable (via <code>--build-arg MODEL_VERSION=X</code>) at build time:</p>
+Note the use of <a href="https://docs.docker.com/reference/dockerfile/#arg"><code>ARG</code></a> here to specify a default version model version of 136 while allowing this to be configurable (via <code>--build-arg MODEL_VERSION=X</code>) at build time:</p>
 <div class="sourceCode" id="cb171"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="cb171-1"><a href="rabbitmq.html#cb171-1" tabindex="-1"></a><span class="kw">ARG</span> MODEL_VERSION=136</span>
 <span id="cb171-2"><a href="rabbitmq.html#cb171-2" tabindex="-1"></a></span>
 <span id="cb171-3"><a href="rabbitmq.html#cb171-3" tabindex="-1"></a><span class="kw">ENV</span> APPLICATION=<span class="st">&quot;./job.sh&quot;</span> <span class="op">\</span></span>

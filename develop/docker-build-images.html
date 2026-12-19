@@ -818,7 +818,7 @@ This will not build the <code>pecan/depends</code> image by default because that
 However, you can force the script to build <code>pecan/depends</code> as well by setting the <code>DEPEND</code> environment variable to 1 (i.e. <code>DEPEND=1 ./docker.sh</code>).
 The following instructions provide details on how to build each image individually.</p>
 <p>To build an image locally, use the <code>docker build</code> command as described below.
-For more details, see <code>docker build --help</code> or the <a href="https://docs.docker.com/engine/reference/commandline/build/">online Docker build documentation</a>.</p>
+For more details, see <code>docker build --help</code> or the <a href="https://docs.docker.com/reference/cli/docker/image/build/">online Docker build documentation</a>.</p>
 <p>First, in a terminal window, navigate (<code>cd</code>) into the PEcAn source code root directory.
 From there, the general syntax for building an image looks like the following:</p>
 <div class="sourceCode" id="cb147"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb147-1"><a href="docker-build-images.html#cb147-1" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> pecan/<span class="op">&lt;</span>image name<span class="op">&gt;</span>:<span class="op">&lt;</span>image version<span class="op">&gt;</span> -f docker/base/Dockerfile.<span class="op">&lt;</span>image name<span class="op">&gt;</span> .</span></code></pre></div>
@@ -862,7 +862,7 @@ NOTE: All commands assume you are working from the PEcAn source code root direct
 <p>This will mount the current directory <code>.</code> to the <code>/pecan</code> directory in the <code>executor</code> container.
 The special <code>docker-compose.override.yml</code> file is read automatically by <code>docker-compose</code> and overrides or extends any instructions set in the original <code>docker-compose.yml</code> file.
 It provides a convenient way to host server-specific configurations without having to modify the project-wide (and version-controlled) default configuration.
-For more details, see the <a href="https://docs.docker.com/compose/extends/">Docker Compose documentation</a>.</p></li>
+For more details, see the <a href="https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/">Docker Compose documentation</a>.</p></li>
 <li><p>Update your PEcAn Docker stack with <code>docker-compose up -d</code>.
 If the stack is already running, this should only restart your <code>executor</code> instance while leaving the remaining containers running.</p></li>
 <li><p>To update to the latest local code, run <code>./scripts/docker_rebuild.sh</code>.
